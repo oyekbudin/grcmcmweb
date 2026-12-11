@@ -43,12 +43,12 @@ $heroAlt = $heroPost['featured_image_alt'] ?? $heroPost['cover_alt'] ?? $heroTit
     <div class="counter card shadow-lg position-relative">
         <div class="card-body">
 
-            <?php if ($counter): ?>
-                <h5 class="fw-bold counter-num card-title text-uppercase text-center display-4">
-                    <?= $counter['value']; ?>
+            <?/*php if ($counter): */?>
+                <!--h5 class="fw-bold counter-num card-title text-uppercase text-center display-4">
+                    <?/*= $counter['value']; */?>
                 </h5>
-                <p class="card-text text-center counter-sub"><?= esc($counter['key1']); ?> <span class="tanggal"></span></p>
-            <?php endif; ?>
+                <p class="card-text text-center counter-sub"><?/*= esc($counter['key1']); */?> <span class="tanggal"></span></p-->
+            <?/*php endif; */?>
 
             <div class="cta d-flex flex-column gap-3">
                 <a href="#" class="btn tbl-secondary text-light btn-lg fs-5"><i class="bi bi-house"></i> DESAIN
