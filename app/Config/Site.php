@@ -107,7 +107,7 @@ class Site extends BaseConfig
     ];
 
     //halaman yang dijadikan homepage
-    public string $homepagePostSlug = 'cara-membuka-aplikasi-yang-benar';
+    public string $homepagePostSlug = 'jasa-kontraktor-pembangunan-rumah-klasik-rumah-modern-villa-ruko-kos-kosan-di-bandung';
 
     // PROSES KERJA KAMI
     public array $proses = [
