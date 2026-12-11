@@ -17,10 +17,8 @@
                 </div>
 
                 <div class="mb-3">
-                    <div id="editor" style="height: calc(100vh - 200px); background: #fff;" class="rounded-2">
-                        <?= $post['content'] ?? '' ?>
-                    </div>
-                    <input type="hidden" name="content" id="quill-content" value="<?= esc($post['content'] ?? '') ?>">
+                    <textarea id="summernote" name="content"
+                        style="height: calc(100vh - 200px);"><?= $post['content'] ?? '' ?></textarea>
                 </div>
                 <!-- portofolio -->
                 <?php if ($post['post_type'] === 'portfolio'): ?>
@@ -118,30 +116,26 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('js') ?>
-<link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
-<script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-bs5.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-bs5.min.js"></script>
 <script>
-    var quill = new Quill('#editor', {
-        theme: 'snow',
-        placeholder: 'Tulis artikel kamu di sini...',
-        modules: {
+    $(document).ready(function () {
+        $('#summernote').summernote({
+            placeholder: 'Tulis artikel kamu di sini...',
+            tabsize: 2,
+            height: window.innerHeight - 200,
             toolbar: [
-                [{ 'header': [1, 2, 3, false] }],
-                ['bold', 'italic', 'underline', 'strike'],
-                [{ 'color': [] }, { 'background': [] }],
-                [{ 'list': 'ordered' }, { 'list': 'bullet' }],
-                [{ 'align': [] }],
-                ['link', 'image', 'video'],
-                ['blockquote', 'code-block'],
-                ['clean']
+                ['style', ['style']],
+                ['font', ['bold', 'underline', 'clear']],
+                ['color', ['color']],
+                ['para', ['ul', 'ol', 'paragraph']],
+                ['table', ['table']],
+                ['insert', ['link', 'picture', 'video']],
+                ['view', ['fullscreen', 'codeview', 'help']]
             ]
-        }
+        });
     });
-    var form = document.querySelector('form');
-    form.onsubmit = function () {
-        var html = quill.root.innerHTML;
-        document.getElementById('quill-content').value = html;
-    };
 </script>
 <script>
     document.getElementById('btnTambahGambar').addEventListener('click', function () {
