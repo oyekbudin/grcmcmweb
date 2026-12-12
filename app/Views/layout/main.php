@@ -80,7 +80,18 @@
             ketik2();
         }
     </script>
-    
+    <script>
+        document.querySelectorAll('.content img').forEach(function (img) {
+            if (!img.parentElement || img.parentElement.tagName !== 'A') {
+                var link = document.createElement('a');
+                link.href = img.src;
+                link.target = '_blank';
+                img.parentNode.insertBefore(link, img);
+                link.appendChild(img);
+            }
+        });
+    </script>
+
 
     <!-- JS per halaman -->
     <?= $this->renderSection('js') ?>

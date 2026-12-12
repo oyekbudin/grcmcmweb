@@ -121,19 +121,100 @@
 <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-bs5.min.js"></script>
 <script>
     $(document).ready(function () {
+
+        // Tombol H2 custom
+        var H2Button = function (context) {
+            var ui = $.summernote.ui;
+            var button = ui.button({
+                contents: '<b>H2</b>',
+                tooltip: 'Heading 2',
+                click: function () {
+                    context.invoke('editor.formatBlock', 'h2');
+                }
+            });
+            return button.render();
+        };
+
         $('#summernote').summernote({
             placeholder: 'Tulis artikel kamu di sini...',
             tabsize: 2,
             height: window.innerHeight - 200,
             toolbar: [
                 ['style', ['style']],
+                ['heading', ['h2']], // <-- tombol H2 di sini
                 ['font', ['bold', 'underline', 'clear']],
                 ['color', ['color']],
                 ['para', ['ul', 'ol', 'paragraph']],
                 ['table', ['table']],
                 ['insert', ['link', 'picture', 'video']],
                 ['view', ['fullscreen', 'codeview', 'help']]
-            ]
+            ],
+            buttons: {
+                h2: H2Button
+            },
+            callbacks: {
+                onImageUpload: function (files) {
+                    for (var i = 0; i < files.length; i++) {
+                        var file = files[i];
+                        var fileName = file.name || 'gambar';
+                        var alt = fileName.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ').trim();
+                        alt = alt.charAt(0).toUpperCase() + alt.slice(1);
+
+                        var reader = new FileReader();
+                        reader.onload = (function (altText) {
+                            return function (e) {
+                                var img = document.createElement('img');
+                                img.src = e.target.result;
+                                img.className = 'img-fluid d-block mx-auto rounded';
+                                img.alt = altText;
+
+                                var link = document.createElement('a');
+                                link.href = e.target.result;
+                                link.target = '_blank';
+                                link.appendChild(img);
+
+                                $('#summernote').summernote('insertNode', link);
+                            };
+                        })(alt);
+
+                        reader.readAsDataURL(file);
+                    }
+                },
+                onImageLinkInsert: function (url) {
+                    var fileName = url.split('/').pop().split('?')[0] || 'gambar';
+                    var alt = fileName.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ').trim();
+                    alt = alt.charAt(0).toUpperCase() + alt.slice(1);
+
+                    var img = document.createElement('img');
+                    img.src = url;
+                    img.className = 'img-fluid d-block mx-auto rounded';
+                    img.alt = alt;
+
+                    var link = document.createElement('a');
+                    link.href = url;
+                    link.target = '_blank';
+                    link.appendChild(img);
+
+                    $('#summernote').summernote('insertNode', link);
+                },
+                onChange: function () {
+                    $('#summernote').next('.note-editor').find('.note-editable img').each(function () {
+                        var $img = $(this);
+                        if (!$img.hasClass('img-fluid')) {
+                            $img.addClass('img-fluid d-block mx-auto rounded');
+                        }
+                        if (!$img.attr('alt')) {
+                            var src = $img.attr('src') || 'gambar';
+                            var fileName = src.split('/').pop().split('?')[0];
+                            var alt = fileName.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ').trim();
+                            $img.attr('alt', alt.charAt(0).toUpperCase() + alt.slice(1));
+                        }
+                        if ($img.parent('a').length === 0) {
+                            $img.wrap('<a href="' + $img.attr('src') + '" target="_blank"></a>');
+                        }
+                    });
+                }
+            }
         });
     });
 </script>
