@@ -43,3 +43,4 @@ $routes->group('admin', ['filter' => 'auth'], function ($routes) {
     $routes->post('upload-image', 'Admin\Upload::image');
 });
 $routes->get('sitemap.xml', 'Sitemap::index');
+$routes->get('sitemap-images.xml', 'Sitemap::images');
