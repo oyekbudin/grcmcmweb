@@ -93,7 +93,7 @@ $heroAlt = $heroPost['featured_image_alt'] ?? $heroPost['cover_alt'] ?? $heroTit
                                 class="w-100 h-100 d-flex flex-column justify-content-between align-items-center text-center">
                                 <div class="icon-container d-flex align-items-center">
                                     <img src="<?= base_url('assets/icon/' . $item['key2']) ?>"
-                                        alt="<?= esc($item['key1']) ?>" class="icon-service">
+                                        alt="<?= esc($item['key1']) ?>" class="icon-service" loading="lazy" decoding="async">
                                 </div>
                                 <span class="text-uppercase small">
                                     <?= esc($item['key1']) ?>
@@ -172,7 +172,7 @@ $heroAlt = $heroPost['featured_image_alt'] ?? $heroPost['cover_alt'] ?? $heroTit
                         <div class="ratio ratio-16x9 rounded-4 overflow-hidden position-relative glow-wrap">
                             <div class="position-absolute top-0 start-0 w-100 h-100">
                                 <img src="<?= base_url('assets/logo/' . $item['key2']) ?>"
-                                    class="object-fit-cover w-100 h-100" alt="<?= esc($item['key1']) ?>">
+                                    class="object-fit-cover w-100 h-100" alt="<?= esc($item['key1']) ?>" loading="lazy" decoding="async">
                             </div>
                         </div>
                     </div>
