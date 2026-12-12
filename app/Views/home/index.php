@@ -242,7 +242,7 @@ $heroAlt = $heroPost['featured_image_alt'] ?? $heroPost['cover_alt'] ?? $heroTit
 
 <!-- MENGAPA ANDA MEMILIH - LIST ATAS (CUMA HEADING) -->
 
-<section class="container-fluid d-flex flex-column align-items-center justify-content-center py-3">
+<section class="container-fluid d-flex flex-column align-items-center justify-content-center py-3 d-none">
     <div class="card shadow-lg bg-grad-dark w-100">
         <div class="card-body">
             <h4 class="text-center text-light">MENGAPA ANDA MEMILIH JASA KONTRAKTOR CV MENTARI CAHAYA MANDIRI?</h4>
@@ -262,7 +262,7 @@ $heroAlt = $heroPost['featured_image_alt'] ?? $heroPost['cover_alt'] ?? $heroTit
 </section>
 
 <!-- MENGAPA ANDA MEMILIH - FULL BAWAH (IMAGE + HEADING + PARAGRAF) -->
-<section class="container-fluid d-flex flex-column align-items-center justify-content-center py-3">
+<section class="container-fluid d-flex flex-column align-items-center justify-content-center py-3 d-none">
     <?php foreach ($alasan as $index => $item): ?>
         <div class="card shadow-lg border w-100 rounded-5 my-2">
             <div class="card-body">
