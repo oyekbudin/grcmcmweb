@@ -53,7 +53,7 @@ $heroAlt = $heroPost['featured_image_alt'] ?? $heroPost['cover_alt'] ?? $heroTit
             <div class="cta d-flex flex-column gap-3">
                 <a href="#" class="btn tbl-secondary text-light btn-lg fs-5"><i class="bi bi-house"></i> DESAIN
                     TERBAIK</a>
-                <a href="https://wa.me/6281214442692" class="wa-hero-btn btn tbl-primary text-light btn-lg fs-5"><i class="bi bi-whatsapp"></i> KONTAK
+                <a href="https://wa.me/6281214442692" class="wa-hero-btn btn tbl-primary text-light btn-lg fs-5" onclick="gtag('event', 'wa_hero_click')"><i class="bi bi-whatsapp"></i> KONTAK
                     KAMI</a>
             </div>
         </div>
