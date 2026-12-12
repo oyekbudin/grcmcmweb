@@ -17,7 +17,7 @@
         <a class="<?= $col ?>" href="<?= $item['link'] ?: '#' ?>">
             <div class="ratio <?= $ratio ?> rounded-4 overflow-hidden position-relative glow-wrap">
                 <div class="position-absolute top-0 start-0 w-100 h-100">
-                    <img src="<?= esc($item['image']) ?>" class="object-fit-cover w-100 h-100" alt="<?= esc($item['name']) ?>">
+                    <img src="<?= esc($item['image']) ?>" class="object-fit-cover w-100 h-100" alt="<?= esc($item['name']) ?>" loading="lazy" decoding="async">
                     <?php if($sec['show_label'] && $item['show_label'] && $item['name']): ?>
                     <div class="position-absolute d-inline-block bg-dark text-white fw-bold text-uppercase px-4 py-2 label-showcase" style="top:0;left:0">
                         <span><?= esc($item['name']) ?></span>

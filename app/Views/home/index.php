@@ -28,7 +28,7 @@ $heroAlt = $heroPost['featured_image_alt'] ?? $heroPost['cover_alt'] ?? $heroTit
 ?>
 <section class="container-fluid vh-100 position-relative d-flex align-items-center text-white overflow-hidden p-0">
     <img src="<?= esc($heroImage) ?>" alt="<?= esc($heroAlt) ?>"
-        class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover">
+        class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" fetchpriority="high">
     <!--div class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"></div-->
     <div class="container position-relative" style="z-index: 2;">
         <h1 class="banner-judul text-center" id="typingText"><?= esc($heroTitle) ?></h1>
