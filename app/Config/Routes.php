@@ -40,5 +40,6 @@ $routes->group('admin', ['filter' => 'auth'], function ($routes) {
     $routes->post('papan/(:segment)/update', 'Admin\Papan::update/$1');
     $routes->post('papan/(:segment)/store', 'Admin\Papan::store/$1');
     $routes->post('papan/(:segment)/delete/(:num)', 'Admin\Papan::delete/$1/$2');
+    $routes->post('upload-image', 'Admin\Upload::image');
 });
 $routes->get('sitemap.xml', 'Sitemap::index');

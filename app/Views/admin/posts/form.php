@@ -122,7 +122,6 @@
 <script>
     $(document).ready(function () {
 
-        // Tombol H2 custom
         var H2Button = function (context) {
             var ui = $.summernote.ui;
             var button = ui.button({
@@ -141,7 +140,7 @@
             height: window.innerHeight - 200,
             toolbar: [
                 ['style', ['style']],
-                ['heading', ['h2']], // <-- tombol H2 di sini
+                ['heading', ['h2']],
                 ['font', ['bold', 'underline', 'clear']],
                 ['color', ['color']],
                 ['para', ['ul', 'ol', 'paragraph']],
@@ -153,69 +152,66 @@
                 h2: H2Button
             },
             callbacks: {
+                // UPLOAD KE SERVER, BUKAN BASE64
                 onImageUpload: function (files) {
                     for (var i = 0; i < files.length; i++) {
-                        var file = files[i];
-                        var fileName = file.name || 'gambar';
-                        var alt = fileName.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ').trim();
-                        alt = alt.charAt(0).toUpperCase() + alt.slice(1);
-
-                        var reader = new FileReader();
-                        reader.onload = (function (altText) {
-                            return function (e) {
-                                var img = document.createElement('img');
-                                img.src = e.target.result;
-                                img.className = 'img-fluid d-block mx-auto rounded';
-                                img.alt = altText;
-
-                                var link = document.createElement('a');
-                                link.href = e.target.result;
-                                link.target = '_blank';
-                                link.appendChild(img);
-
-                                $('#summernote').summernote('insertNode', link);
-                            };
-                        })(alt);
-
-                        reader.readAsDataURL(file);
+                        uploadImage(files[i]);
                     }
                 },
                 onImageLinkInsert: function (url) {
-                    var fileName = url.split('/').pop().split('?')[0] || 'gambar';
-                    var alt = fileName.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ').trim();
-                    alt = alt.charAt(0).toUpperCase() + alt.slice(1);
-
-                    var img = document.createElement('img');
-                    img.src = url;
-                    img.className = 'img-fluid d-block mx-auto rounded';
-                    img.alt = alt;
-
-                    var link = document.createElement('a');
-                    link.href = url;
-                    link.target = '_blank';
-                    link.appendChild(img);
-
-                    $('#summernote').summernote('insertNode', link);
-                },
-                onChange: function () {
-                    $('#summernote').next('.note-editor').find('.note-editable img').each(function () {
-                        var $img = $(this);
-                        if (!$img.hasClass('img-fluid')) {
-                            $img.addClass('img-fluid d-block mx-auto rounded');
-                        }
-                        if (!$img.attr('alt')) {
-                            var src = $img.attr('src') || 'gambar';
-                            var fileName = src.split('/').pop().split('?')[0];
-                            var alt = fileName.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ').trim();
-                            $img.attr('alt', alt.charAt(0).toUpperCase() + alt.slice(1));
-                        }
-                        if ($img.parent('a').length === 0) {
-                            $img.wrap('<a href="' + $img.attr('src') + '" target="_blank"></a>');
-                        }
-                    });
+                    insertImageWithLink(url);
                 }
             }
         });
+
+        // Fungsi upload ke server
+        function uploadImage(file) {
+            var fileName = file.name || 'gambar';
+            var alt = fileName.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ').trim();
+            alt = alt.charAt(0).toUpperCase() + alt.slice(1);
+
+            var formData = new FormData();
+            formData.append('file', file);
+
+            $.ajax({
+                url: '<?= base_url('admin/upload-image') ?>',
+                method: 'POST',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (res) {
+                    if (res.url) {
+                        insertImageWithLink(res.url, alt);
+                    } else {
+                        alert(res.error || 'Gagal upload gambar');
+                    }
+                },
+                error: function () {
+                    alert('Gagal upload gambar ke server');
+                }
+            });
+        }
+
+        // Fungsi insert gambar + link + class + alt
+        function insertImageWithLink(url, altText) {
+            if (!altText) {
+                var fileName = url.split('/').pop().split('?')[0] || 'gambar';
+                altText = fileName.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ').trim();
+                altText = altText.charAt(0).toUpperCase() + altText.slice(1);
+            }
+
+            var img = document.createElement('img');
+            img.src = url;
+            img.className = 'img-fluid d-block mx-auto rounded';
+            img.alt = altText;
+
+            var link = document.createElement('a');
+            link.href = url;
+            link.target = '_blank';
+            link.appendChild(img);
+
+            $('#summernote').summernote('insertNode', link);
+        }
     });
 </script>
 <script>
