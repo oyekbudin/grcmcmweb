@@ -291,7 +291,7 @@ $heroAlt = $heroPost['featured_image_alt'] ?? $heroPost['cover_alt'] ?? $heroTit
 
 <!-- KEUNTUNGAN LAIN -->
 <?php if ($alasan_post): ?>
-    <section class="container-fluid d-flex flex-column align-items-center justify-content-center py-3">
+    <section class="container-fluid d-flex flex-column align-items-center justify-content-center py-3 d-none">
         <div class="card shadow-lg border w-100">
             <div class="card-body">
                 <h4 class="text-center">
