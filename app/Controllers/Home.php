@@ -102,8 +102,8 @@ class Home extends BaseController
         }
 
         // JANGAN PAKAI $data = [...], PAKAI $data['...'] = ... BIAR TIDAK NIMPA
-        //$data['title'] = 'Homepage Custom';
-        //$data['meta_description'] = 'Homepage custom dengan section dinamis';
+        $data['title'] = 'CV Mentari Cahaya Mandiri';
+        $data['meta_description'] = 'Jasa Kontraktor Rumah, Villa, Ruko, Kosan, Masjid di Bandung';
 
         // Nama baru - yang dipakai di home/index.php yang sekarang
         $data['featured'] = $featured;
