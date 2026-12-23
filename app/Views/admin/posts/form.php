@@ -29,6 +29,33 @@
                                 Gambar</button>
                         </div>
                         <div class="card-body" id="listGambar">
+
+                            <?php foreach ($images ?? [] as $img): ?>
+                                <div class="row g-2 mb-2 align-items-center">
+                                    <div class="col-md-4">
+                                        <img src="<?= base_url($img['image']) ?>" alt="<?= esc($img['alt'] ?? '') ?>"
+                                            class="img-fluid rounded" style="height:90px;width:100%;object-fit:cover">
+                                        <div class="form-check mt-1">
+                                            <input class="form-check-input" type="checkbox" name="delete_images[]"
+                                                value="<?= $img['id'] ?>" id="del<?= $img['id'] ?>">
+                                            <label class="form-check-label text-danger" for="del<?= $img['id'] ?>">
+                                                Hapus gambar ini
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <input type="text" name="existing_alt[<?= $img['id'] ?>]"
+                                            value="<?= esc($img['alt'] ?? '') ?>" class="form-control"
+                                            placeholder="Alt - buat SEO, tidak kelihatan">
+                                    </div>
+                                    <div class="col-md-5">
+                                        <input type="text" name="existing_caption[<?= $img['id'] ?>]"
+                                            value="<?= esc($img['caption'] ?? '') ?>" class="form-control"
+                                            placeholder="Caption - teks yang muncul di bawah gambar">
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+
                             <div class="row g-2 mb-2 gambar-item">
                                 <div class="col-md-4">
                                     <input type="file" name="images[]" class="form-control" accept="image/*">
@@ -251,11 +278,14 @@
     });
 </script>
 <script>
-    document.getElementById('btnTambahGambar').addEventListener('click', function () {
-        var list = document.getElementById('listGambar');
-        var item = list.querySelector('.gambar-item').cloneNode(true);
-        item.querySelectorAll('input').forEach(function (input) { input.value = ''; });
-        list.appendChild(item);
-    });
+    var btnTambah = document.getElementById('btnTambahGambar');
+    if (btnTambah) {
+        btnTambah.addEventListener('click', function () {
+            var list = document.getElementById('listGambar');
+            var item = list.querySelector('.gambar-item').cloneNode(true);
+            item.querySelectorAll('input').forEach(function (input) { input.value = ''; });
+            list.appendChild(item);
+        });
+    }
 </script>
 <?= $this->endSection() ?>

@@ -16,6 +16,7 @@ class Post extends BaseController
 
     public function create()
     {
+        $data['images'] = [];
         $data['categories'] = (new CategoryModel())->findAll();
 
         // Baca ?type=landing / ?type=article dari URL
@@ -90,6 +91,14 @@ class Post extends BaseController
         $data['post'] = $model->find($id);
         $data['categories'] = (new CategoryModel())->findAll();
         $data['pagetitle'] = 'Edit Post';
+
+        // Ini yang kurang: ambil gambar portofolio yang sudah diupload
+        $data['post_type'] = $data['post']['post_type'] ?? 'article';
+        $data['images'] = (new PostImageModel())
+            ->where('post_id', $id)
+            ->orderBy('sort', 'ASC')
+            ->findAll();
+
         return view('admin/posts/form', $data);
     }
 
@@ -124,6 +133,32 @@ class Post extends BaseController
             'status' => $this->request->getPost('status'),
             'post_type' => $this->request->getPost('post_type') ?? 'article',
         ]);
+
+        if (($this->request->getPost('post_type') ?? 'article') === 'portfolio') {
+            $imageModel = new PostImageModel();
+
+            // Update alt + caption gambar lama
+            foreach ($this->request->getPost('existing_alt') ?? [] as $imageId => $alt) {
+                $imageModel->update($imageId, [
+                    'alt' => $alt,
+                    'caption' => $this->request->getPost('existing_caption')[$imageId] ?? null,
+                ]);
+            }
+
+            // Hapus gambar yang dicentang
+            foreach ($this->request->getPost('delete_images') ?? [] as $imageId) {
+                $row = $imageModel->find($imageId);
+                if ($row && $row['post_id'] == $id) {
+                    if (!empty($row['image']) && file_exists($row['image'])) {
+                        unlink($row['image']);
+                    }
+                    $imageModel->delete($imageId);
+                }
+            }
+
+            // Tambah gambar baru
+            $this->simpanGambar($id);
+        }
 
         return redirect()->to('/admin/posts')->with('success', 'Post berhasil diupdate!');
     }
@@ -192,7 +227,12 @@ class Post extends BaseController
         }
 
         $postImageModel = new PostImageModel();
-        $sort = 0;
+
+        // Lanjut dari urutan terakhir, jangan mulai 0 lagi pas edit
+        $last = $postImageModel->where('post_id', $postId)
+            ->orderBy('sort', 'DESC')
+            ->first();
+        $sort = $last ? (int) $last['sort'] + 1 : 0;
 
         foreach ($files['images'] as $i => $file) {
             // Skip kalau input file-nya kosong / tidak ada gambar
