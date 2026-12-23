@@ -134,6 +134,41 @@
             return button.render();
         };
 
+        var YoutubeButton = function (context) {
+            var ui = $.summernote.ui;
+            var button = ui.button({
+                contents: '<i class="note-icon-video"></i> YouTube',
+                tooltip: 'Embed YouTube',
+                click: function () {
+                    var url = prompt('Paste link YouTube:');
+                    if (!url) return;
+
+                    // Ambil ID dari semua format link
+                    var match = url.match(
+                        /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
+                    );
+
+                    if (!match) {
+                        alert('Link YouTube tidak valid');
+                        return;
+                    }
+
+                    var videoId = match[1];
+
+                    var html =
+                        '<div class="ratio ratio-16x9 my-3 rounded overflow-hidden shadow-sm">' +
+                        '<iframe src="https://www.youtube-nocookie.com/embed/' + videoId + '?rel=0" ' +
+                        'title="YouTube video player" ' +
+                        'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+                        'allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>' +
+                        '</div><p><br></p>';
+
+                    context.invoke('editor.pasteHTML', html);
+                }
+            });
+            return button.render();
+        };
+
         $('#summernote').summernote({
             placeholder: 'Tulis artikel kamu di sini...',
             tabsize: 2,
@@ -145,11 +180,12 @@
                 ['color', ['color']],
                 ['para', ['ul', 'ol', 'paragraph']],
                 ['table', ['table']],
-                ['insert', ['link', 'picture', 'video']],
+                ['insert', ['link', 'picture', 'youtube']],
                 ['view', ['fullscreen', 'codeview', 'help']]
             ],
             buttons: {
-                h2: H2Button
+                h2: H2Button,
+                youtube: YoutubeButton
             },
             callbacks: {
                 // UPLOAD KE SERVER, BUKAN BASE64
