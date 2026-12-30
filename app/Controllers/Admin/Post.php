@@ -50,11 +50,11 @@ class Post extends BaseController
             $slug = $base . '-' . $i++;
         }
 
-        // 2. Upload Cover
+        // 2. Upload Cover, nama file mengikuti nama asli
         $coverName = null;
         $cover = $this->request->getFile('cover');
         if ($cover && $cover->isValid() && !$cover->hasMoved()) {
-            $coverName = $cover->getRandomName();
+            $coverName = $this->namaFileUnik($cover, 'uploads');
             $cover->move('uploads', $coverName);
         }
 
@@ -71,8 +71,6 @@ class Post extends BaseController
             'post_type' => $postType,
             'published_at' => date('Y-m-d H:i:s'),
         ]);
-
-
 
         // Ambil id post yang baru saja dibuat
         $postId = $model->getInsertID();
@@ -92,7 +90,7 @@ class Post extends BaseController
         $data['categories'] = (new CategoryModel())->findAll();
         $data['pagetitle'] = 'Edit Post';
 
-        // Ini yang kurang: ambil gambar portofolio yang sudah diupload
+        // Ambil gambar portofolio yang sudah diupload
         $data['post_type'] = $data['post']['post_type'] ?? 'article';
         $data['images'] = (new PostImageModel())
             ->where('post_id', $id)
@@ -114,11 +112,11 @@ class Post extends BaseController
         $coverName = $old['cover'];
         $cover = $this->request->getFile('cover');
         if ($cover && $cover->isValid() && !$cover->hasMoved()) {
-            // Hapus cover lama
+            // Hapus cover lama dulu, biar nama yang sama tidak kena random
             if ($old['cover'] && file_exists('uploads/' . $old['cover'])) {
                 unlink('uploads/' . $old['cover']);
             }
-            $coverName = $cover->getRandomName();
+            $coverName = $this->namaFileUnik($cover, 'uploads');
             $cover->move('uploads', $coverName);
         }
 
@@ -163,16 +161,6 @@ class Post extends BaseController
         return redirect()->to('/admin/posts')->with('success', 'Post berhasil diupdate!');
     }
 
-    /*public function delete($id)
-    {
-        $model = new PostModel();
-        $post = $model->find($id);
-        if ($post && $post['cover'] && file_exists('uploads/' . $post['cover'])) {
-            unlink('uploads/' . $post['cover']);
-        }
-        $model->delete($id);
-        return redirect()->to('/admin/posts')->with('success', 'Post dihapus!');
-    }*/
     public function duplicate($id)
     {
         $model = new PostModel();
@@ -214,6 +202,27 @@ class Post extends BaseController
         return redirect()->to('admin/posts')->with('success', 'Post berhasil dihapus');
     }
 
+    // Nama file mengikuti nama asli yang diupload.
+    // Random hanya ditambah di belakang kalau nama persisnya sudah ada.
+    private function namaFileUnik($file, $folder)
+    {
+        $namaAsli = pathinfo($file->getClientName(), PATHINFO_FILENAME);
+        $ext = strtolower($file->getClientExtension() ?: $file->getExtension());
+
+        // Rapikan: spasi dan simbol jadi -, huruf kecil semua
+        $nama = url_title($namaAsli, '-', true);
+        if ($nama === '') {
+            $nama = 'gambar';
+        }
+
+        $namaBaru = $nama . '.' . $ext;
+
+        while (file_exists($folder . '/' . $namaBaru)) {
+            $namaBaru = $nama . '-' . substr(bin2hex(random_bytes(3)), 0, 6) . '.' . $ext;
+        }
+
+        return $namaBaru;
+    }
 
     private function simpanGambar($postId)
     {
@@ -240,8 +249,8 @@ class Post extends BaseController
                 continue;
             }
 
-            // Pindah file ke folder public/uploads/portfolio
-            $namaBaru = $file->getRandomName();
+            // Nama file mengikuti nama asli, random hanya kalau bentrok
+            $namaBaru = $this->namaFileUnik($file, 'uploads/portfolio');
             $file->move('uploads/portfolio', $namaBaru);
 
             $postImageModel->insert([
